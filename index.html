@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Anwesha</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #c9a96e;
+  --gold-light: #e8d5a3;
+  --rose: #c47a8a;
+  --rose-light: #f0d5da;
+  --cream: #faf7f2;
+  --warm-white: #fffdf9;
+  --dark: #1a1018;
+  --mid: #4a3545;
+  --soft: #8a7080;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  font-family: 'Jost', sans-serif;
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ========== LOADING SCREEN ========== */
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--dark);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.5rem;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 10vw, 6rem);
+  color: var(--gold);
+  opacity: 0;
+  animation: loaderReveal 1.5s ease 0.3s forwards;
+}
+.loader-line {
+  width: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: loaderLine 1.5s ease 0.5s forwards;
+}
+.loader-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.95rem;
+  letter-spacing: 0.3em;
+  opacity: 0;
+  animation: loaderReveal 1s ease 1.2s forwards;
+}
+@keyframes loaderReveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes loaderLine {
+  from { width: 0; opacity: 0; }
+  to { width: 200px; opacity: 1; }
+}
+
+/* ========== PARTICLES ========== */
+#particles {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0%   { opacity: 0; transform: translateY(100vh) translateX(0) scale(0) rotate(0deg); }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.2; }
+  100% { opacity: 0; transform: translateY(-5vh) translateX(var(--tx)) scale(1) rotate(360deg); }
+}
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh;
+  display: grid; place-items: center;
+  text-align: center; padding: 4rem 2rem;
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,169,110,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(196,122,138,0.1) 0%, transparent 50%),
+    var(--cream);
+}
+.hero-lines {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(201,169,110,0.06) 80px);
+  pointer-events: none;
+  animation: linesFade 2s ease 2s both;
+}
+@keyframes linesFade {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+/* Animated rings */
+.hero-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(201,169,110,0.12);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ringExpand 2s ease forwards;
+}
+.hero-ring:nth-child(1) { width: 400px; height: 400px; animation-delay: 1.8s; }
+.hero-ring:nth-child(2) { width: 650px; height: 650px; animation-delay: 2.1s; }
+.hero-ring:nth-child(3) { width: 900px; height: 900px; animation-delay: 2.4s; }
+@keyframes ringExpand {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+.hero-ornament {
+  font-size: 0.78rem; letter-spacing: 0.45em;
+  text-transform: uppercase; color: var(--gold); font-weight: 500;
+  opacity: 0; animation: fadeUp 1s ease 1.8s forwards;
+  margin-bottom: 1.5rem;
+}
+.hero-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(5rem, 16vw, 11rem);
+  color: var(--dark); line-height: 0.9;
+  opacity: 0; animation: heroName 1.4s cubic-bezier(0.16,1,0.3,1) 2s forwards;
+  position: relative;
+}
+@keyframes heroName {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.hero-name::after {
+  content: '';
+  display: block; width: 0; height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.5rem auto 0;
+  animation: lineGrow 1s ease 3s forwards;
+}
+@keyframes lineGrow {
+  from { width: 0; } to { width: 60%; }
+}
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(1.1rem, 3vw, 1.7rem); color: var(--soft);
+  font-weight: 300; letter-spacing: 0.04em; margin-top: 2rem;
+  opacity: 0; animation: fadeUp 1s ease 2.8s forwards;
+}
+.hero-date {
+  margin-top: 2.5rem; font-size: 0.78rem; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--gold); font-weight: 500;
+  opacity: 0; animation: fadeUp 1s ease 3.2s forwards;
+}
+.scroll-cue {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  opacity: 0; animation: fadeIn 1s ease 4s forwards;
+  color: var(--gold); font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { height: 50px; opacity: 1; }
+  50% { height: 30px; opacity: 0.3; }
+}
+
+/* ========== SECTION REVEAL UTILITY ========== */
+.reveal {
+  opacity: 0; transform: translateY(50px);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0; transform: translateX(-60px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0; transform: translateX(60px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ========== INTRO ========== */
+.intro-section {
+  padding: 8rem 2rem; text-align: center;
+  background: var(--warm-white); position: relative;
+  overflow: hidden;
+}
+.intro-section::before {
+  content: ''; position: absolute; top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+/* Animated quote marks */
+.intro-section::after {
+  content: '"';
+  position: absolute; top: 3rem; left: 4rem;
+  font-family: 'Great Vibes', cursive; font-size: 15rem;
+  color: rgba(201,169,110,0.05); line-height: 1; pointer-events: none;
+  animation: floatQuote 6s ease-in-out infinite;
+}
+@keyframes floatQuote {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.section-label {
+  font-size: 0.78rem; letter-spacing: 0.45em;
+  text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300;
+  color: var(--dark); line-height: 1.2; margin-bottom: 3rem;
+}
+.message-body {
+  max-width: 680px; margin: 0 auto;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem); font-weight: 400;
+  line-height: 2; color: var(--mid);
+}
+.message-body p { margin-bottom: 1.6rem; }
+.message-body em { font-style: italic; color: var(--rose); }
+.message-body strong { font-weight: 600; color: var(--dark); }
+
+/* Typewriter effect for key line */
+.typewriter {
+  display: inline-block; overflow: hidden;
+  border-right: 2px solid var(--gold);
+  white-space: nowrap; width: 0;
+  animation: typing 2.5s steps(40) forwards, blink 0.75s step-end infinite;
+}
+.typewriter.typed { border-right: none; }
+@keyframes typing { from { width: 0; } to { width: 100%; } }
+@keyframes blink { 50% { border-color: transparent; } }
+
+.message-sign {
+  margin-top: 3rem; font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem; color: var(--gold);
+  opacity: 0; transform: scale(0.8);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.message-sign.visible { opacity: 1; transform: scale(1); }
+
+/* ========== GALLERY ========== */
+.gallery-section {
+  padding: 8rem 2rem; background: var(--cream); position: relative;
+}
+.gallery-section::before {
+  content: ''; position: absolute; top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2.5rem; max-width: 1100px; margin: 3rem auto 0;
+}
+.photo-card {
+  opacity: 0; transform: translateY(50px) scale(0.96);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.photo-card.visible { opacity: 1; transform: translateY(0) scale(1); }
+.photo-inner {
+  position: relative; border-radius: 4px; overflow: hidden;
+  aspect-ratio: 4/5; cursor: pointer;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  transition: box-shadow 0.5s ease, transform 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.photo-inner::after {
+  content: ''; position: absolute; inset: 0;
+  border: 0px solid var(--gold); border-radius: 4px;
+  transition: border-width 0.3s ease;
+  pointer-events: none;
+}
+.photo-inner:hover { box-shadow: 0 25px 70px rgba(0,0,0,0.18); transform: translateY(-8px); }
+.photo-inner:hover::after { border-width: 2px; }
+.photo-inner img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block; transition: transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  filter: saturate(0.88) contrast(1.04);
+}
+.photo-inner:hover img { transform: scale(1.07); filter: saturate(1) contrast(1.04); }
+.photo-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(15,5,10,0.8) 0%, rgba(15,5,10,0.1) 45%, transparent 100%);
+  display: flex; align-items: flex-end; padding: 1.8rem;
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.photo-inner:hover .photo-overlay { opacity: 1; }
+.photo-caption {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 1.1rem; color: rgba(255,255,255,0.93); line-height: 1.4;
+  transform: translateY(12px); transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.photo-inner:hover .photo-caption { transform: translateY(0); }
+
+/* ========== QUALITIES ========== */
+.qualities-section {
+  padding: 8rem 2rem; background: var(--dark);
+  position: relative; overflow: hidden;
+}
+.qualities-section::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 50%, rgba(201,169,110,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(196,122,138,0.05) 0%, transparent 60%);
+  animation: ambientShift 8s ease-in-out infinite alternate;
+}
+@keyframes ambientShift {
+  from { opacity: 0.6; } to { opacity: 1; }
+}
+.qualities-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem; max-width: 1000px; margin: 3rem auto 0; position: relative;
+}
+.quality-card {
+  border: 1px solid rgba(201,169,110,0.15); border-radius: 4px; padding: 2.5rem;
+  text-align: center; background: rgba(255,255,255,0.02);
+  transition: border-color 0.4s ease, background 0.4s ease, transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  opacity: 0; transform: translateY(40px);
+}
+.quality-card.visible { opacity: 1; transform: translateY(0); }
+.quality-card:hover {
+  border-color: rgba(201,169,110,0.5);
+  background: rgba(255,255,255,0.05); transform: translateY(-6px);
+}
+.quality-icon {
+  font-size: 2rem; margin-bottom: 1rem;
+  display: block;
+  animation: none;
+  transition: transform 0.3s ease;
+}
+.quality-card:hover .quality-icon { transform: scale(1.3) rotate(10deg); }
+.quality-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400;
+  color: var(--gold-light); margin-bottom: 0.8rem;
+}
+.quality-desc {
+  font-size: 0.9rem; line-height: 1.8; color: rgba(255,255,255,0.45); font-weight: 300;
+}
+
+/* ========== LETTER ========== */
+.letter-section {
+  padding: 8rem 2rem; background: var(--warm-white); position: relative;
+}
+.letter-section::before {
+  content: ''; position: absolute; top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose-light), transparent);
+}
+.letter-paper {
+  max-width: 700px; margin: 3rem auto 0;
+  background: white; padding: 4rem;
+  border-left: 2px solid var(--gold);
+  box-shadow: 0 2px 40px rgba(0,0,0,0.05), 12px 12px 0 var(--rose-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  line-height: 2; color: var(--mid); position: relative;
+  transform: rotate(-0.3deg);
+  transition: transform 0.5s ease;
+}
+.letter-paper:hover { transform: rotate(0deg); }
+.letter-paper::before {
+  content: '✦'; position: absolute; top: 2rem; right: 2.5rem;
+  font-size: 1.2rem; color: var(--gold); opacity: 0.4;
+  animation: starSpin 6s linear infinite;
+}
+@keyframes starSpin {
+  from { transform: rotate(0deg); } to { transform: rotate(360deg); }
+}
+.letter-paper p { margin-bottom: 1.6rem; }
+.letter-paper em { color: var(--rose); font-style: italic; }
+.letter-footer {
+  margin-top: 2.5rem; border-top: 1px solid var(--gold-light);
+  padding-top: 2rem; display: flex; flex-direction: column; gap: 0.3rem;
+}
+.letter-footer .sign {
+  font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--gold);
+  animation: signBreathe 4s ease-in-out infinite;
+}
+@keyframes signBreathe {
+  0%, 100% { text-shadow: 0 0 0 transparent; }
+  50% { text-shadow: 0 0 20px rgba(201,169,110,0.4); }
+}
+
+/* ========== FINAL ========== */
+.final-section {
+  min-height: 90vh; display: grid; place-items: center;
+  text-align: center; padding: 6rem 2rem;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(196,122,138,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(201,169,110,0.1) 0%, transparent 50%),
+    var(--cream);
+  position: relative; overflow: hidden;
+}
+/* Animated background petals */
+.petal {
+  position: absolute;
+  font-size: 1.2rem; opacity: 0;
+  animation: petalFall linear infinite;
+}
+@keyframes petalFall {
+  0% { opacity: 0; transform: translateY(-50px) rotate(0deg); }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.2; }
+  100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+}
+
+.final-ornament {
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+  letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 2rem; font-style: italic;
+}
+.final-wish {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 10vw, 7rem);
+  background: linear-gradient(135deg, var(--gold) 0%, var(--rose) 50%, var(--gold) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+  line-height: 1.1; margin-bottom: 2rem;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.final-sub {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: var(--soft); font-weight: 300; max-width: 500px; margin: 0 auto;
+  line-height: 1.8;
+}
+.final-rule {
+  width: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 2.5rem auto;
+  transition: width 1s ease;
+}
+.final-rule.visible { width: 80px; }
+.final-roses {
+  font-size: 1.8rem; letter-spacing: 1rem; opacity: 0;
+  transition: opacity 1s ease;
+  animation: breathe 3s ease infinite;
+}
+.final-roses.visible { opacity: 1; }
+@keyframes breathe {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+/* ========== MUSIC BUTTON ========== */
+.music-btn {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 100;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: var(--dark); border: 1px solid rgba(201,169,110,0.5);
+  color: var(--gold); font-size: 1.3rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.music-btn:hover {
+  transform: scale(1.12);
+  box-shadow: 0 6px 32px rgba(201,169,110,0.3);
+  border-color: var(--gold);
+}
+.music-btn.playing { animation: musicPulse 2s ease infinite; }
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,169,110,0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(201,169,110,0); }
+}
+
+/* ========== CURSOR ========== */
+.cursor {
+  position: fixed; width: 8px; height: 8px;
+  background: var(--gold); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+}
+.cursor-ring {
+  position: fixed; width: 32px; height: 32px;
+  border: 1px solid rgba(201,169,110,0.5); border-radius: 50%;
+  pointer-events: none; z-index: 9997;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+}
+
+/* ========== UTILS ========== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .letter-paper { padding: 2.5rem 1.8rem; }
+  .qualities-grid { grid-template-columns: 1fr; }
+  .cursor, .cursor-ring { display: none; }
+}
+
+/* ========== FEELINGS BUTTON ========== */
+.feelings-btn {
+  position: relative; overflow: hidden;
+  background: transparent;
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-style: italic;
+  padding: 1rem 3rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color 0.4s ease, background 0.4s ease, transform 0.3s ease;
+  letter-spacing: 0.05em;
+}
+.feelings-btn:hover {
+  color: var(--dark);
+  background: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(201,169,110,0.3);
+}
+.feelings-btn-ripple {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  transform: scale(0); opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.feelings-btn:hover .feelings-btn-ripple {
+  transform: scale(2); opacity: 1;
+}
+
+/* ========== PAGE 2 ========== */
+#page2 {
+  font-family: 'Jost', sans-serif;
+}
+.p2-wrapper {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 5rem 2rem 6rem;
+  position: relative;
+  z-index: 2;
+}
+.p2-back {
+  background: transparent;
+  border: 1px solid rgba(201,169,110,0.3);
+  color: rgba(201,169,110,0.7);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  padding: 0.5rem 1.2rem;
+  border-radius: 2px;
+  cursor: pointer;
+  margin-bottom: 4rem;
+  display: block;
+  transition: color 0.3s, border-color 0.3s;
+}
+.p2-back:hover { color: var(--gold); border-color: var(--gold); }
+
+.p2-header { text-align: center; margin-bottom: 3rem; }
+.p2-ornament {
+  font-size: 0.75rem; letter-spacing: 0.45em;
+  text-transform: uppercase; color: var(--gold); font-weight: 500;
+  margin-bottom: 1.2rem;
+}
+.p2-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  background: linear-gradient(135deg, var(--gold), var(--rose), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; background-size: 200%;
+  animation: gradientShift 4s ease infinite;
+  line-height: 1;
+}
+.p2-line {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.5rem auto 0;
+}
+
+/* Stickers */
+.p2-stickers-top, .p2-stickers-bottom {
+  display: flex; justify-content: center;
+  gap: 1.5rem; font-size: 1.6rem;
+  margin: 2rem 0;
+}
+.p2-sticker { display: inline-block; }
+.float1 { animation: floatA 4s ease-in-out infinite; }
+.float2 { animation: floatB 5s ease-in-out infinite; }
+.float3 { animation: floatC 3.5s ease-in-out infinite; }
+@keyframes floatA {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+@keyframes floatB {
+  0%, 100% { transform: translateY(0) rotate(3deg); }
+  50% { transform: translateY(-14px) rotate(-3deg); }
+}
+@keyframes floatC {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(8deg); }
+}
+
+/* Letter */
+.p2-letter {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,169,110,0.18);
+  border-radius: 4px;
+  padding: 3.5rem;
+  position: relative;
+  box-shadow: 0 0 80px rgba(201,169,110,0.05), inset 0 0 40px rgba(196,122,138,0.03);
+}
+.p2-letter::before {
+  content: '';
+  position: absolute; inset: 0; border-radius: 4px;
+  background: linear-gradient(135deg, rgba(201,169,110,0.04) 0%, transparent 50%, rgba(196,122,138,0.04) 100%);
+  pointer-events: none;
+}
+.p2-letter-deco {
+  font-size: 2.5rem; text-align: center;
+  margin-bottom: 2rem;
+  animation: floatB 4s ease-in-out infinite;
+}
+
+.p2-prose {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.15rem, 2.5vw, 1.38rem);
+  line-height: 2.1;
+  color: rgba(255,255,255,0.78);
+}
+.p2-prose p {
+  margin-bottom: 2rem;
+  text-indent: 0;
+}
+.p2-prose p:first-child { text-indent: 0; }
+.p2-prose em { color: var(--rose-light); font-style: italic; }
+.p2-dropcap {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4.5rem; float: left;
+  line-height: 0.72; margin-right: 0.12em;
+  color: var(--gold); padding-top: 0.08em;
+}
+
+.p2-sign {
+  margin-top: 3rem; padding-top: 2rem;
+  border-top: 1px solid rgba(201,169,110,0.2);
+  display: flex; flex-direction: column;
+  align-items: flex-end; gap: 0.5rem;
+}
+.p2-sign-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem; color: var(--gold);
+  animation: signBreathe 4s ease infinite;
+}
+.p2-sign-roses { font-size: 1.5rem; }
+
+/* Page 2 reveal */
+.reveal2 {
+  opacity: 0; transform: translateY(35px);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal2.visible { opacity: 1; transform: translateY(0); }
+
+/* Page 2 particles */
+#p2-particles {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="loader-name">Anwesha</div>
+  <div class="loader-line"></div>
+  <div class="loader-sub">A birthday celebration</div>
+</div>
+
+<!-- Floating Particles -->
+<div id="particles"></div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/07/26/audio_bafb35c705.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Play music">♪</button>
+
+<!-- ======= HERO ======= -->
+<section class="hero">
+  <div class="hero-lines"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-content">
+    <p class="hero-ornament">✦ &nbsp; A celebration of &nbsp; ✦</p>
+    <h1 class="hero-name">Anwesha</h1>
+    <p class="hero-tagline">Because some people make the world feel like<br>it was designed just to hold them.</p>
+    <p class="hero-date">✦ &nbsp; Today is your day &nbsp; ✦</p>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ======= INTRO ======= -->
+<section class="intro-section">
+  <p class="section-label reveal">✦ &nbsp; A birthday letter &nbsp; ✦</p>
+  <h2 class="section-title reveal" style="transition-delay:0.1s">To the one who deserves<br>every good thing</h2>
+  <div class="message-body reveal" style="transition-delay:0.2s">
+    <p>There are people in this world who walk into a room and <em>something shifts</em> — the air gets warmer, conversations get better, and suddenly you're laughing harder than you have in weeks. Anwesha is that person.</p>
+    <p>You carry something rare: <strong>a gentleness that isn't weakness</strong>, a warmth that costs you nothing but means everything to everyone around you. Your eyes hold depth. Your smile holds peace. And your laugh? Your laugh is the kind that makes strangers feel like old friends.</p>
+    <p>Today, on your birthday, may the world return even a fraction of what you so effortlessly give to it — <em>every single day.</em></p>
+  </div>
+  <div class="message-sign reveal" style="transition-delay:0.4s">Happy Birthday, Anwesha 🌹</div>
+</section>
+
+<!-- ======= GALLERY ======= -->
+<section class="gallery-section">
+  <p class="section-label reveal" style="text-align:center">✦ &nbsp; A collection of moments &nbsp; ✦</p>
+  <h2 class="section-title reveal" style="text-align:center; transition-delay:0.1s">She is every frame.</h2>
+  <div class="gallery-grid">
+
+        <div class="photo-card" data-delay="0.0">
+          <div class="photo-inner">
+            <img src="images/selfie_outdoor.jpg" alt="Anwesha" loading="lazy">
+            <div class="photo-overlay">
+              <p class="photo-caption">The sun always finds you</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card" data-delay="0.15">
+          <div class="photo-inner">
+            <img src="images/pink_kurti.jpg" alt="Anwesha" loading="lazy">
+            <div class="photo-overlay">
+              <p class="photo-caption">Softness is your superpower</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card" data-delay="0.3">
+          <div class="photo-inner">
+            <img src="images/event_portrait.jpg" alt="Anwesha" loading="lazy">
+            <div class="photo-overlay">
+              <p class="photo-caption">A face the world deserves to see</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card" data-delay="0.44999999999999996">
+          <div class="photo-inner">
+            <img src="images/peace_signs.jpg" alt="Anwesha" loading="lazy">
+            <div class="photo-overlay">
+              <p class="photo-caption">Joy, undiluted and unapologetic</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card" data-delay="0.6">
+          <div class="photo-inner">
+            <img src="images/park_bench.jpg" alt="Anwesha" loading="lazy">
+            <div class="photo-overlay">
+              <p class="photo-caption">In your element, always</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card" data-delay="0.75">
+          <div class="photo-inner">
+            <img src="images/back_shot.jpg" alt="Anwesha" loading="lazy">
+            <div class="photo-overlay">
+              <p class="photo-caption">Walking into every room like she owns the story</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card" data-delay="0.8999999999999999">
+          <div class="photo-inner">
+            <img src="images/ski_mask.jpg" alt="Anwesha" loading="lazy">
+            <div class="photo-overlay">
+              <p class="photo-caption">Even chaos looks cute on her</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-card" data-delay="1.05">
+          <div class="photo-inner">
+            <img src="images/eyes_closeup.jpg" alt="Anwesha" loading="lazy">
+            <div class="photo-overlay">
+              <p class="photo-caption">The whole universe, behind two eyes</p>
+            </div>
+          </div>
+        </div>
+  </div>
+</section>
+
+<!-- ======= QUALITIES ======= -->
+<section class="qualities-section">
+  <p class="section-label reveal" style="text-align:center; color:var(--gold)">✦ &nbsp; What makes her, her &nbsp; ✦</p>
+  <h2 class="section-title reveal" style="color:white; text-align:center; font-family:'Cormorant Garamond', serif; font-weight:300; transition-delay:0.15s">The things we quietly admire about you</h2>
+  <div class="qualities-grid">
+    <div class="quality-card" style="transition-delay:0s">
+      <span class="quality-icon">🌙</span>
+      <h3 class="quality-title">The Depth</h3>
+      <p class="quality-desc">She thinks deeply, feels deeply, and cares deeply. Conversations with her never stay on the surface — they go somewhere real.</p>
+    </div>
+    <div class="quality-card" style="transition-delay:0.15s">
+      <span class="quality-icon">✦</span>
+      <h3 class="quality-title">The Quiet Strength</h3>
+      <p class="quality-desc">She carries a strength you don't see at first. It lives in her eyes — that steady, unbothered knowing that she'll be alright.</p>
+    </div>
+    <div class="quality-card" style="transition-delay:0.3s">
+      <span class="quality-icon">🌸</span>
+      <h3 class="quality-title">The Warmth</h3>
+      <p class="quality-desc">Her presence is like the first warm day after a long winter. You don't realize how much you needed it until you're already in it.</p>
+    </div>
+    <div class="quality-card" style="transition-delay:0.45s">
+      <span class="quality-icon">😂</span>
+      <h3 class="quality-title">The Humor</h3>
+      <p class="quality-desc">She's funny without even trying. One look. One deadpan line. And suddenly the whole room is gone — in the best possible way.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= LETTER ======= -->
+<section class="letter-section">
+  <p class="section-label reveal" style="text-align:center">✦ &nbsp; Written from the heart &nbsp; ✦</p>
+  <h2 class="section-title reveal" style="text-align:center; transition-delay:0.1s">Words for you</h2>
+  <div class="letter-paper reveal" style="transition-delay:0.2s">
+    <p>Dear Anwesha,</p>
+    <p>I don't think you fully understand the effect you have on people. The way you listen — <em>truly listen</em> — like what someone is saying actually matters to you. It does something to a person. It makes them feel seen.</p>
+    <p>I hope this birthday is the beginning of your most beautiful year yet. I hope you wake up and feel — really feel — how extraordinary you are. Not just today, but every day. Because you deserve to know it, not just hear it.</p>
+    <p>You've earned every good thing coming your way. And so much is coming, Anwesha. So much.</p>
+    <p>On this day and every day after: <em>you are deeply, quietly, endlessly cherished.</em></p>
+    <div class="letter-footer">
+      <span class="sign">Always yours</span>
+      <span style="font-size:0.85rem; color:var(--soft); letter-spacing:0.2em;">— with all the warmth in the world</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FINAL ======= -->
+<section class="final-section" id="finalSection">
+  <div>
+    <p class="final-ornament reveal">Today the world celebrates</p>
+    <h2 class="final-wish reveal" style="transition-delay:0.1s">Happy Birthday,<br>Anwesha</h2>
+    <div class="final-rule" id="finalRule"></div>
+    <p class="final-sub reveal" style="transition-delay:0.3s">"May you always know your worth, feel your light, and live in the warmth of being exactly who you are."</p>
+    <div class="final-rule" id="finalRule2"></div>
+    <div class="final-roses" id="finalRoses">🌹 🌹 🌹</div>
+    <div style="margin-top:3.5rem;" class="reveal" id="feelingsBtn-wrap">
+      <button class="feelings-btn" onclick="goToPage2()">
+        <span class="feelings-btn-inner">My Feelings ❤️</span>
+        <span class="feelings-btn-ripple"></span>
+      </button>
+      <p style="margin-top:1rem; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--soft); font-size:0.95rem; letter-spacing:0.1em;">— something I needed you to know</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<div id="page2" style="display:none; position:fixed; inset:0; z-index:10000; overflow-y:auto; background:#0d0810;">
+  <div id="p2-particles"></div>
+  <div class="p2-wrapper">
+    <button class="p2-back" onclick="goBack()">← Back</button>
+    <div class="p2-header reveal2">
+      <div class="p2-ornament">✦ &nbsp; From my heart &nbsp; ✦</div>
+      <h1 class="p2-title">To Anwesha</h1>
+      <div class="p2-line"></div>
+    </div>
+    <div class="p2-stickers-top reveal2" style="transition-delay:0.2s">
+      <span class="p2-sticker float1">🌙</span>
+      <span class="p2-sticker float2">✨</span>
+      <span class="p2-sticker float3">🌸</span>
+      <span class="p2-sticker float2">💫</span>
+      <span class="p2-sticker float1">🌹</span>
+    </div>
+    <div class="p2-letter reveal2" style="transition-delay:0.3s">
+      <div class="p2-letter-deco">💌</div>
+      <div class="p2-prose reveal2" style="transition-delay:0.4s">
+        <p><span class="p2-dropcap">T</span>he thing I feared the most has already happened. I used to be in awe of the moon — but since I saw your eyes, I have forgotten the moon exists. I used to admire Shreya Ghoshal's voice, and Lata Mangeshkar's — but since I heard yours, I fell for that voice too. And that was exactly what I was afraid of. Because I knew I wasn't worthy of it. Or maybe because two people who barely know each other can't just be together like that.</p>
+
+        <p>But forget it — I know I'm not your type. And even if I tried to become that person, my life would never let me. So all I truly want is to see happiness in your eyes. To feel joy in that voice. I want you to always be happy — that could never happen with me, but whoever you're with, wherever life takes you, <em>stay happy.</em></p>
+
+        <p>I feel so lucky to be your friend. And I think, in this entire universe, you are the only one I truly trust. You know — I have never asked God for anything in my life. But I swear, the night I wrote that best friend note and you had fallen asleep, I couldn't sleep at all. At 6 AM I walked to Vivekananda Ghat alone, and for the first time ever, I asked God for something from the very bottom of my heart. That something was <em>you.</em> My phone was at home. It was around 9 to 9:30 in the morning when I made that wish — and that is exactly when your reply came.</p>
+
+        <p>I am lucky to have a friend like you. But I am unlucky to not have your full trust. About Athrav — I don't know much, and I couldn't find out more either. But if he makes you happy, then maybe he is a good person. That is enough for me.</p>
+
+        <p>Anwesha — you came into my life when I was deep in darkness. You started talking to me about science fiction and somehow pulled me out of that room, out of that headspace. You don't even know what you did for me. My life is full of pain, full of problems — and honestly, I don't have many people I can truly call my own. If you can save me, please save me.</p>
+
+        <p style="font-style:italic; margin-top:2.5rem;">Lastly — thank you. A thousand times, thank you. From the very bottom of everything I am.</p>
+      </div>
+      <div class="p2-sign reveal2" style="transition-delay:0.8s">
+        <span class="p2-sign-text">From my heart</span>
+        <span class="p2-sign-roses">🌹</span>
+      </div>
+    </div>
+    <div class="p2-stickers-bottom reveal2" style="transition-delay:2s">
+      <span class="p2-sticker float3">🌙</span>
+      <span class="p2-sticker float1">💕</span>
+      <span class="p2-sticker float2">⭐</span>
+      <span class="p2-sticker float3">🌺</span>
+      <span class="p2-sticker float1">✨</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- LOADER ----
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2800);
+});
+
+// ---- CUSTOM CURSOR ----
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// Cursor hover expand
+document.querySelectorAll('a, button, .photo-inner, .quality-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursorRing.style.width = '56px';
+    cursorRing.style.height = '56px';
+    cursorRing.style.borderColor = 'rgba(196,122,138,0.7)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursorRing.style.width = '32px';
+    cursorRing.style.height = '32px';
+    cursorRing.style.borderColor = 'rgba(201,169,110,0.5)';
+  });
+});
+
+// ---- PARTICLES ----
+const container = document.getElementById('particles');
+function createParticle() {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.setProperty('--tx', (Math.random() - 0.5) * 120 + 'px');
+  const dur = 14 + Math.random() * 16;
+  p.style.animationDuration = dur + 's';
+  p.style.animationDelay = Math.random() * 4 + 's';
+  const size = 2 + Math.random() * 4;
+  p.style.width = p.style.height = size + 'px';
+  p.style.background = Math.random() > 0.5 ? 'var(--gold)' : 'var(--rose)';
+  container.appendChild(p);
+  setTimeout(() => p.remove(), (dur + 4) * 1000);
+}
+setInterval(createParticle, 500);
+for (let i = 0; i < 20; i++) setTimeout(createParticle, i * 180);
+
+// ---- FALLING PETALS in final section ----
+const finalSection = document.getElementById('finalSection');
+const petalEmojis = ['🌸', '🌹', '✨', '🌺', '💮'];
+function createPetal() {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDuration = (5 + Math.random() * 8) + 's';
+  p.style.animationDelay = Math.random() * 3 + 's';
+  p.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+  finalSection.appendChild(p);
+  setTimeout(() => p.remove(), 14000);
+}
+setInterval(createPetal, 800);
+
+// ---- SCROLL REVEAL ----
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObs.observe(el));
+
+// Photo cards
+const photoObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const delay = parseFloat(e.target.dataset.delay || 0);
+      setTimeout(() => e.target.classList.add('visible'), delay * 1000);
+      photoObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.photo-card').forEach(el => photoObs.observe(el));
+
+// Quality cards
+const qualObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      qualObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.quality-card').forEach(el => qualObs.observe(el));
+
+// Final section decorative elements
+const finalObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.getElementById('finalRule').classList.add('visible');
+      document.getElementById('finalRule2').classList.add('visible');
+      document.getElementById('finalRoses').classList.add('visible');
+    }
+  });
+}, { threshold: 0.3 });
+finalObs.observe(finalSection);
+
+// ---- PARALLAX on hero ----
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const hero = document.querySelector('.hero-content');
+  if (hero) {
+    hero.style.transform = `translateY(${scrollY * 0.35}px)`;
+    hero.style.opacity = 1 - scrollY / 600;
+  }
+});
+
+// ---- MUSIC ----
+let playing = false;
+function toggleMusic() {
+  const audio = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+  if (playing) {
+    audio.pause();
+    btn.textContent = '♪';
+    btn.classList.remove('playing');
+    playing = false;
+  } else {
+    audio.play().catch(() => {});
+    btn.textContent = '🎵';
+    btn.classList.add('playing');
+    playing = true;
+  }
+}
+
+
+// ---- PAGE 2 NAVIGATION ----
+function goToPage2() {
+  const page2 = document.getElementById('page2');
+  page2.style.display = 'block';
+  page2.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+
+  // Start p2 particles
+  startP2Particles();
+
+  // Trigger reveal2 animations with delay
+  setTimeout(() => {
+    triggerReveal2(page2);
+  }, 100);
+}
+
+function goBack() {
+  const page2 = document.getElementById('page2');
+  page2.style.opacity = '0';
+  page2.style.transition = 'opacity 0.5s ease';
+  setTimeout(() => {
+    page2.style.display = 'none';
+    page2.style.opacity = '1';
+    page2.style.transition = '';
+    document.body.style.overflow = '';
+    // Reset reveal2 elements
+    document.querySelectorAll('.reveal2').forEach(el => el.classList.remove('visible'));
+  }, 500);
+}
+
+function triggerReveal2(container) {
+  const elements = container.querySelectorAll('.reveal2');
+  elements.forEach((el, i) => {
+    const delay = parseFloat(el.style.transitionDelay || 0) * 1000;
+    setTimeout(() => el.classList.add('visible'), delay + 100);
+  });
+}
+
+// P2 Scroll reveal
+document.getElementById('page2').addEventListener('scroll', function() {
+  const els = this.querySelectorAll('.reveal2:not(.visible)');
+  els.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.88) {
+      const delay = parseFloat(el.style.transitionDelay || 0) * 1000;
+      setTimeout(() => el.classList.add('visible'), delay);
+    }
+  });
+});
+
+function startP2Particles() {
+  const c = document.getElementById('p2-particles');
+  c.innerHTML = '';
+  const colors = ['#c9a96e', '#c47a8a', '#e8d5a3', '#f0d5da'];
+  let count = 0;
+  const interval = setInterval(() => {
+    if (count++ > 40) clearInterval(interval);
+    const p = document.createElement('div');
+    p.style.cssText = `
+      position:absolute;
+      left:${Math.random()*100}vw;
+      width:${2+Math.random()*4}px;
+      height:${2+Math.random()*4}px;
+      border-radius:50%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      opacity:0;
+      animation:drift ${14+Math.random()*16}s linear ${Math.random()*4}s infinite;
+      --tx:${(Math.random()-0.5)*120}px;
+    `;
+    c.appendChild(p);
+  }, 300);
+}
+</script>
+</body>
+</html>
